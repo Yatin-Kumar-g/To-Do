@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo - Modern Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-content">
+                    <h1 class="app-title">Today's Tasks</h1>
+                    <div class="task-summary">
+                        <span id="task-count" class="task-count">5 tasks</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Task List -->
+            <section class="task-section" id="task-section">
+                <div class="task-list" id="task-list">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+                
+                <!-- Empty state -->
+                <div class="empty-state hidden" id="empty-state">
+                    <i class="fas fa-check-circle empty-icon"></i>
+                    <h3>All caught up!</h3>
+                    <p>No tasks for this view. Tap the + button to add a new task.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-view="today">
+                <i class="fas fa-calendar-day"></i>
+                <span>Today</span>
+            </button>
+            <button class="nav-item" data-view="upcoming">
+                <i class="fas fa-clock"></i>
+                <span>Upcoming</span>
+            </button>
+            <button class="nav-item" data-view="completed">
+                <i class="fas fa-check"></i>
+                <span>Completed</span>
+            </button>
+            <button class="nav-item" data-view="categories">
+                <i class="fas fa-folder"></i>
+                <span>Categories</span>
+            </button>
+        </nav>
+
+        <!-- Floating Action Button -->
+        <button class="fab" id="add-task-fab">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="add-task-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Task</h3>
+                <button class="modal-close" id="close-add-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="add-task-form" class="modal-body">
+                <div class="form-group">
+                    <input type="text" id="task-title" class="form-control" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="task-category" class="form-label">Category</label>
+                        <select id="task-category" class="form-control">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Health">Health</option>
+                            <option value="Shopping">Shopping</option>
+                        </select>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="task-priority" class="form-label">Priority</label>
+                        <select id="task-priority" class="form-control">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="task-due-date" class="form-label">Due Date</label>
+                    <input type="date" id="task-due-date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="task-notes" class="form-label">Notes (optional)</label>
+                    <textarea id="task-notes" class="form-control" rows="3" placeholder="Add any additional notes..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--secondary" id="cancel-add-task">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Details Modal -->
+    <div id="task-details-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="detail-task-title">Task Details</h3>
+                <button class="modal-close" id="close-details-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="task-detail-section">
+                    <div class="detail-row">
+                        <span class="detail-label">Category:</span>
+                        <span class="detail-value" id="detail-category">Personal</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Priority:</span>
+                        <span class="detail-value priority-badge" id="detail-priority">Medium</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Due Date:</span>
+                        <span class="detail-value" id="detail-due-date">No due date</span>
+                    </div>
+                    <div class="detail-row notes-section" id="detail-notes-section">
+                        <span class="detail-label">Notes:</span>
+                        <p class="detail-notes" id="detail-notes">No notes</p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn--outline" id="delete-task">
+                        <i class="fas fa-trash"></i>
+                        Delete Task
+                    </button>
+                    <button type="button" class="btn btn--secondary" id="close-task-details">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
